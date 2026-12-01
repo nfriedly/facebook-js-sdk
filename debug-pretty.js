@@ -1,4 +1,4 @@
-/*1795564596,,JIT Construction: v1056132189,en_US*/
+/*1796154998,,JIT Construction: v1056755207,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -3771,7 +3771,7 @@ try {
           });
           __d("JSSDKRuntimeConfig", [], {
             locale: "en_US",
-            revision: "1056132189",
+            revision: "1056755207",
             rtl: false,
             sdkab: null,
             sdkns: "",
@@ -19022,7 +19022,7 @@ try {
               }
 
               function getPopupFeaturesString(options) {
-                var _screenX = window.screenX;
+                var windowX = window.screenX;
                 var screenY = window.screenY;
                 var outerWidth = window.outerWidth;
                 var outerHeight = window.outerHeight;
@@ -19034,7 +19034,7 @@ try {
                   ? 0
                   : options.height;
                 var screenX =
-                  _screenX < 0 ? window.screen.width + _screenX : _screenX;
+                  windowX < 0 ? window.screen.width + windowX : windowX;
                 var left = screenX + (outerWidth - width) / 2;
                 var top = screenY + (outerHeight - height) / 2.5;
                 var features = [];
@@ -27599,7 +27599,7 @@ try {
           "debug.js") +
         '","stack":"' +
         (__fb_err.stackTrace || __fb_err.stack) +
-        '","revision":"1056132189","namespace":"FB","message":"' +
+        '","revision":"1056755207","namespace":"FB","message":"' +
         __fb_err.message +
         '"}}',
     );
