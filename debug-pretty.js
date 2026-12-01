@@ -1,4 +1,4 @@
-/*1796154998,,JIT Construction: v1056755207,en_US*/
+/*1796158599,,JIT Construction: v1056776232,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -3771,7 +3771,7 @@ try {
           });
           __d("JSSDKRuntimeConfig", [], {
             locale: "en_US",
-            revision: "1056755207",
+            revision: "1056776232",
             rtl: false,
             sdkab: null,
             sdkns: "",
@@ -9035,29 +9035,29 @@ try {
                 if (tagName === void 0) {
                   tagName = "*";
                 }
-                var _dom = dom || document.body;
-                if (_dom == null) {
+                var searchRoot = dom || document.body;
+                if (searchRoot == null) {
                   return [];
                 }
-                var _tagName = tagName || "*";
+                var tagSelector = tagName || "*";
                 return ES(
                   "Array",
                   "from",
                   false,
-                  _dom.querySelectorAll(_tagName + "." + className),
+                  searchRoot.querySelectorAll(tagSelector + "." + className),
                 );
               }
 
               function getStyle(dom, styleProp) {
-                var _styleProp = camelToDashed(styleProp);
+                var dashedStyleProp = camelToDashed(styleProp);
                 var computedStyle = document.defaultView
                   .getComputedStyle(dom)
-                  .getPropertyValue(_styleProp);
+                  .getPropertyValue(dashedStyleProp);
 
-                computedStyle = dom.style.getPropertyValue(_styleProp);
+                computedStyle = dom.style.getPropertyValue(dashedStyleProp);
 
                 if (
-                  /background-position?/.test(_styleProp) &&
+                  /background-position?/.test(dashedStyleProp) &&
                   /top|left/.test(computedStyle)
                 ) {
                   computedStyle = "0%";
@@ -10501,10 +10501,10 @@ try {
               "use strict";
 
               function flattenPHPQueryData(obj) {
-                return _flattenPHPQueryData(obj, "", {});
+                return flattenPHPQueryDataInto(obj, "", {});
               }
 
-              function _flattenPHPQueryData(obj, name, componentsObject) {
+              function flattenPHPQueryDataInto(obj, name, componentsObject) {
                 if (obj == null) {
                   componentsObject[name] = undefined;
                 } else if (typeof obj === "object") {
@@ -10517,7 +10517,7 @@ try {
                       Object.prototype.hasOwnProperty.call(obj, k) &&
                       obj[k] !== undefined
                     ) {
-                      _flattenPHPQueryData(
+                      flattenPHPQueryDataInto(
                         obj[k],
                         name ? name + "[" + k + "]" : k,
                         componentsObject,
@@ -15864,19 +15864,18 @@ try {
             ) {
               "use strict";
 
-              var _isPassiveEventListenerSupported = false;
+              var isPassiveSupportDetected = false;
               try {
                 var opts = Object.defineProperty({}, "passive", {
                   get: function get() {
-                    _isPassiveEventListenerSupported = true;
+                    isPassiveSupportDetected = true;
                   },
                 });
 
                 window.addEventListener("test", null, opts);
               } catch (_unused) {}
 
-              var isPassiveEventListenerSupported =
-                _isPassiveEventListenerSupported;
+              var isPassiveEventListenerSupported = isPassiveSupportDetected;
 
               function makeEventOptions(options) {
                 if (isPassiveEventListenerSupported) {
@@ -27599,7 +27598,7 @@ try {
           "debug.js") +
         '","stack":"' +
         (__fb_err.stackTrace || __fb_err.stack) +
-        '","revision":"1056755207","namespace":"FB","message":"' +
+        '","revision":"1056776232","namespace":"FB","message":"' +
         __fb_err.message +
         '"}}',
     );
