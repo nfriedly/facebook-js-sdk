@@ -1,4 +1,4 @@
-/*1796191013,,JIT Construction: v1056877668,en_US*/
+/*1796241407,,JIT Construction: v1056978504,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -3771,7 +3771,7 @@ try {
           });
           __d("JSSDKRuntimeConfig", [], {
             locale: "en_US",
-            revision: "1056877668",
+            revision: "1056978504",
             rtl: false,
             sdkab: null,
             sdkns: "",
@@ -15910,12 +15910,12 @@ try {
               exports,
               invariant,
             ) {
-              var _add;
+              var addImpl;
 
-              var _remove;
+              var removeImpl;
 
               if (window.addEventListener) {
-                _add = function add(target, name, listener, options) {
+                addImpl = function addImpl(target, name, listener, options) {
                   if (options === void 0) {
                     options = false;
                   }
@@ -15936,7 +15936,12 @@ try {
                       : false,
                   );
                 };
-                _remove = function remove(target, name, listener, options) {
+                removeImpl = function removeImpl(
+                  target,
+                  name,
+                  listener,
+                  options,
+                ) {
                   if (options === void 0) {
                     options = false;
                   }
@@ -15951,7 +15956,7 @@ try {
                   );
                 };
               } else if (window.attachEvent) {
-                _add = function add(target, name, listener, _options) {
+                addImpl = function addImpl(target, name, listener, _options) {
                   if (_options === void 0) {
                     _options = false;
                   }
@@ -15967,7 +15972,12 @@ try {
 
                   target.attachEvent("on" + name, listener.wrapper);
                 };
-                _remove = function remove(target, name, listener, _options) {
+                removeImpl = function removeImpl(
+                  target,
+                  name,
+                  listener,
+                  _options,
+                ) {
                   if (_options === void 0) {
                     _options = false;
                   }
@@ -15978,35 +15988,31 @@ try {
                   target.detachEvent("on" + name, listener.wrapper);
                 };
               } else {
-                _remove = _add = importDefault("emptyFunction");
+                removeImpl = addImpl = importDefault("emptyFunction");
               }
 
-              var DOMEventListener = {
-                add: function add(target, name, listener, options) {
-                  if (options === void 0) {
-                    options = false;
-                  }
-                  _add(target, name, listener, options);
-                  return {
-                    remove: function remove() {
-                      _remove(
-                        target,
-                        name,
-                        listener,
-                        typeof options === "boolean"
-                          ? options
-                          : options.capture,
-                      );
-                    },
-                  };
-                },
+              function add(target, name, listener, options) {
+                if (options === void 0) {
+                  options = false;
+                }
+                addImpl(target, name, listener, options);
+                return {
+                  remove: function remove() {
+                    removeImpl(
+                      target,
+                      name,
+                      listener,
+                      typeof options === "boolean" ? options : options.capture,
+                    );
+                  },
+                };
+              }
 
-                remove: _remove,
-              };
-
-              module.exports = DOMEventListener;
+              var remove = removeImpl;
+              exports.add = add;
+              exports.remove = remove;
             },
-            34,
+            98,
           );
           __d(
             "JSONRPC",
@@ -27598,7 +27604,7 @@ try {
           "debug.js") +
         '","stack":"' +
         (__fb_err.stackTrace || __fb_err.stack) +
-        '","revision":"1056877668","namespace":"FB","message":"' +
+        '","revision":"1056978504","namespace":"FB","message":"' +
         __fb_err.message +
         '"}}',
     );
