@@ -1,4 +1,4 @@
-/*1796158599,,JIT Construction: v1056776232,en_US*/
+/*1796180278,,JIT Construction: v1056845507,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -3771,7 +3771,7 @@ try {
           });
           __d("JSSDKRuntimeConfig", [], {
             locale: "en_US",
-            revision: "1056776232",
+            revision: "1056845507",
             rtl: false,
             sdkab: null,
             sdkns: "",
@@ -7125,7 +7125,7 @@ try {
               var creationDataStack = [];
               var executionDataStack = [];
 
-              function _currentFrame() {
+              function getCurrentFrame() {
                 return peek(framesStack);
               }
 
@@ -7164,7 +7164,7 @@ try {
                     observer,
                   ) {
                     var data = observer.onNewContextCreated(
-                      _currentFrame(),
+                      getCurrentFrame(),
                       name,
                       meta,
                     );
@@ -7226,7 +7226,7 @@ try {
               }
 
               function restoreState() {
-                var lastFrame = _currentFrame();
+                var lastFrame = getCurrentFrame();
                 var lastCreationData = peek(creationDataStack);
                 var lastExecutionData = peek(executionDataStack);
                 if (
@@ -7276,7 +7276,7 @@ try {
 
                   var parentFrame;
                   if (guarded) {
-                    parentFrame = _currentFrame();
+                    parentFrame = getCurrentFrame();
                   }
                   var observerData = {};
                   var executionNumber = 0;
@@ -7343,7 +7343,7 @@ try {
                         });
                       }
                     } finally {
-                      var lastFrame = _currentFrame();
+                      var lastFrame = getCurrentFrame();
                       if (lastFrame == null) {
                         importDefault("FBLogger")("TimeSlice").mustfix(
                           "timeslice stack misaligned, not logging the block",
@@ -7414,7 +7414,7 @@ try {
                 },
 
                 getContext: function getContext() {
-                  return _currentFrame();
+                  return getCurrentFrame();
                 },
 
                 getGuardedContinuation: function getGuardedContinuation(name) {
@@ -27598,7 +27598,7 @@ try {
           "debug.js") +
         '","stack":"' +
         (__fb_err.stackTrace || __fb_err.stack) +
-        '","revision":"1056776232","namespace":"FB","message":"' +
+        '","revision":"1056845507","namespace":"FB","message":"' +
         __fb_err.message +
         '"}}',
     );
