@@ -1,4 +1,4 @@
-/*1796507797,,JIT Construction: v1057568012,en_US*/
+/*1796687556,,JIT Construction: v1057788672,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -2763,7 +2763,7 @@ try {
               exports,
             ) {
               var babelHelpers = {};
-              var hasOwn = Object.prototype.hasOwnProperty;
+              var hasOwn = {}.hasOwnProperty;
 
               babelHelpers.inheritsLoose = function (subClass, superClass) {
                 importDefault("ES6Object").assign(subClass, superClass);
@@ -3771,7 +3771,7 @@ try {
           });
           __d("JSSDKRuntimeConfig", [], {
             locale: "en_US",
-            revision: "1057568012",
+            revision: "1057788672",
             rtl: false,
             sdkab: null,
             sdkns: "",
@@ -27604,7 +27604,7 @@ try {
           "debug.js") +
         '","stack":"' +
         (__fb_err.stackTrace || __fb_err.stack) +
-        '","revision":"1057568012","namespace":"FB","message":"' +
+        '","revision":"1057788672","namespace":"FB","message":"' +
         __fb_err.message +
         '"}}',
     );
