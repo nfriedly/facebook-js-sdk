@@ -1,4 +1,4 @@
-/*1796687556,,JIT Construction: v1057788672,en_US*/
+/*1796695001,,JIT Construction: v1057816379,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -3771,7 +3771,7 @@ try {
           });
           __d("JSSDKRuntimeConfig", [], {
             locale: "en_US",
-            revision: "1057788672",
+            revision: "1057816379",
             rtl: false,
             sdkab: null,
             sdkns: "",
@@ -12588,6 +12588,184 @@ try {
             98,
           );
           __d(
+            "Promise",
+            ["cr:6640"],
+            function $module_Promise(
+              global,
+              require,
+              importDefault,
+              importNamespace,
+              requireLazy,
+              module,
+              exports,
+            ) {
+              "use strict";
+              var _require;
+
+              var Promise =
+                (_require = require("cr:6640")) != null
+                  ? _require
+                  : global.Promise;
+
+              if (!Promise.allSettled) {
+                Promise.allSettled = function (iterable) {
+                  var arr;
+                  if (
+                    (typeof Symbol === "function"
+                      ? Symbol.iterator
+                      : "@@iterator") in iterable
+                  ) {
+                    arr = ES("Array", "from", false, iterable);
+                  } else {
+                    return new Promise(function () {
+                      var e = new TypeError(
+                        "Promise.allSettled must be passed an iterable.",
+                      );
+                      void e.stack;
+                      throw e;
+                    });
+                  }
+
+                  var promises = Array(arr.length);
+                  var _loop = function _loop() {
+                    var value = arr[i];
+
+                    var isThenable =
+                      typeof value === "object" &&
+                      value !== null &&
+                      typeof value.then === "function";
+                    promises[i] = isThenable
+                      ? new Promise(function (resolve, _reject) {
+                          value.then(
+                            function onFulfilled(value) {
+                              resolve({ status: "fulfilled", value: value });
+                            },
+                            function onRejected(reason) {
+                              resolve({ status: "rejected", reason: reason });
+                            },
+                          );
+                        })
+                      : Promise.resolve({
+                          status: "fulfilled",
+                          value: value,
+                        });
+                  };
+                  for (var i = 0, len = arr.length; i < len; ++i) {
+                    _loop();
+                  }
+                  return Promise.all(promises);
+                };
+              }
+
+              if (!Promise.prototype["finally"]) {
+                Promise.prototype["finally"] = function (onSettle) {
+                  return this.then(
+                    function then_$0(value) {
+                      return Promise.resolve(onSettle()).then(
+                        function then_$0() {
+                          return value;
+                        },
+                      );
+                    },
+                    function then_$1(error) {
+                      return Promise.resolve(onSettle()).then(
+                        function then_$0() {
+                          throw error;
+                        },
+                      );
+                    },
+                  );
+                };
+              }
+              var _default = Promise;
+              exports["default"] = _default;
+            },
+            98,
+          );
+          __d(
+            "asyncToGeneratorRuntime",
+            ["Promise"],
+            function $module_asyncToGeneratorRuntime(
+              global,
+              require,
+              requireDynamic,
+              requireLazy,
+              module,
+              exports,
+            ) {
+              "use strict";
+              var _require_closure_Promise;
+
+              function asyncGeneratorStep(
+                gen,
+                resolve,
+                reject,
+                next,
+                throwFn,
+                key,
+                arg,
+              ) {
+                try {
+                  var info = gen[key](arg);
+                  var value = info.value;
+                } catch (error) {
+                  reject(error);
+                  return;
+                }
+
+                if (info.done) {
+                  resolve(value);
+                } else {
+                  (
+                    _require_closure_Promise ||
+                    (_require_closure_Promise = require("Promise"))
+                  )
+                    .resolve(value)
+                    .then(next, throwFn);
+                }
+              }
+
+              function asyncToGenerator(fn) {
+                return function () {
+                  var self = this,
+                    args = arguments;
+                  return new (
+                    _require_closure_Promise ||
+                    (_require_closure_Promise = require("Promise"))
+                  )(function (resolve, reject) {
+                    var gen = fn.apply(self, args);
+                    function next(value) {
+                      asyncGeneratorStep(
+                        gen,
+                        resolve,
+                        reject,
+                        next,
+                        throwFn,
+                        "next",
+                        value,
+                      );
+                    }
+                    function throwFn(err) {
+                      asyncGeneratorStep(
+                        gen,
+                        resolve,
+                        reject,
+                        next,
+                        throwFn,
+                        "throw",
+                        err,
+                      );
+                    }
+
+                    next(undefined);
+                  });
+                };
+              }
+              exports.asyncToGenerator = asyncToGenerator;
+            },
+            66,
+          );
+          __d(
             "sdk.AuthState",
             ["sdk.AuthUtils"],
             function $module_sdk_AuthState(
@@ -13514,184 +13692,6 @@ try {
               }
               exports.setDisplayName = setDisplayName;
               exports.getDisplayName = getDisplayName;
-            },
-            66,
-          );
-          __d(
-            "Promise",
-            ["cr:6640"],
-            function $module_Promise(
-              global,
-              require,
-              importDefault,
-              importNamespace,
-              requireLazy,
-              module,
-              exports,
-            ) {
-              "use strict";
-              var _require;
-
-              var Promise =
-                (_require = require("cr:6640")) != null
-                  ? _require
-                  : global.Promise;
-
-              if (!Promise.allSettled) {
-                Promise.allSettled = function (iterable) {
-                  var arr;
-                  if (
-                    (typeof Symbol === "function"
-                      ? Symbol.iterator
-                      : "@@iterator") in iterable
-                  ) {
-                    arr = ES("Array", "from", false, iterable);
-                  } else {
-                    return new Promise(function () {
-                      var e = new TypeError(
-                        "Promise.allSettled must be passed an iterable.",
-                      );
-                      void e.stack;
-                      throw e;
-                    });
-                  }
-
-                  var promises = Array(arr.length);
-                  var _loop = function _loop() {
-                    var value = arr[i];
-
-                    var isThenable =
-                      typeof value === "object" &&
-                      value !== null &&
-                      typeof value.then === "function";
-                    promises[i] = isThenable
-                      ? new Promise(function (resolve, _reject) {
-                          value.then(
-                            function onFulfilled(value) {
-                              resolve({ status: "fulfilled", value: value });
-                            },
-                            function onRejected(reason) {
-                              resolve({ status: "rejected", reason: reason });
-                            },
-                          );
-                        })
-                      : Promise.resolve({
-                          status: "fulfilled",
-                          value: value,
-                        });
-                  };
-                  for (var i = 0, len = arr.length; i < len; ++i) {
-                    _loop();
-                  }
-                  return Promise.all(promises);
-                };
-              }
-
-              if (!Promise.prototype["finally"]) {
-                Promise.prototype["finally"] = function (onSettle) {
-                  return this.then(
-                    function then_$0(value) {
-                      return Promise.resolve(onSettle()).then(
-                        function then_$0() {
-                          return value;
-                        },
-                      );
-                    },
-                    function then_$1(error) {
-                      return Promise.resolve(onSettle()).then(
-                        function then_$0() {
-                          throw error;
-                        },
-                      );
-                    },
-                  );
-                };
-              }
-              var _default = Promise;
-              exports["default"] = _default;
-            },
-            98,
-          );
-          __d(
-            "asyncToGeneratorRuntime",
-            ["Promise"],
-            function $module_asyncToGeneratorRuntime(
-              global,
-              require,
-              requireDynamic,
-              requireLazy,
-              module,
-              exports,
-            ) {
-              "use strict";
-              var _require_closure_Promise;
-
-              function asyncGeneratorStep(
-                gen,
-                resolve,
-                reject,
-                next,
-                throwFn,
-                key,
-                arg,
-              ) {
-                try {
-                  var info = gen[key](arg);
-                  var value = info.value;
-                } catch (error) {
-                  reject(error);
-                  return;
-                }
-
-                if (info.done) {
-                  resolve(value);
-                } else {
-                  (
-                    _require_closure_Promise ||
-                    (_require_closure_Promise = require("Promise"))
-                  )
-                    .resolve(value)
-                    .then(next, throwFn);
-                }
-              }
-
-              function asyncToGenerator(fn) {
-                return function () {
-                  var self = this,
-                    args = arguments;
-                  return new (
-                    _require_closure_Promise ||
-                    (_require_closure_Promise = require("Promise"))
-                  )(function (resolve, reject) {
-                    var gen = fn.apply(self, args);
-                    function next(value) {
-                      asyncGeneratorStep(
-                        gen,
-                        resolve,
-                        reject,
-                        next,
-                        throwFn,
-                        "next",
-                        value,
-                      );
-                    }
-                    function throwFn(err) {
-                      asyncGeneratorStep(
-                        gen,
-                        resolve,
-                        reject,
-                        next,
-                        throwFn,
-                        "throw",
-                        err,
-                      );
-                    }
-
-                    next(undefined);
-                  });
-                };
-              }
-              exports.asyncToGenerator = asyncToGenerator;
             },
             66,
           );
@@ -14782,7 +14782,7 @@ try {
 
               function populateAuthResponse(authResponse, params) {
                 var result = authResponse;
-                if (params.granted_scopes) {
+                if (typeof params.granted_scopes === "string") {
                   result = babelHelpers["extends"]({}, result, {
                     grantedScopes: params.granted_scopes,
                   });
@@ -15015,13 +15015,18 @@ try {
 
               var w = window;
 
-              function parseTokenToAuthResponse(token) {
+              function parseTokenToAuthResponse(token, requireGrantedScopes) {
+                if (requireGrantedScopes === void 0) {
+                  requireGrantedScopes = false;
+                }
                 var parsed = ES("JSON", "parse", false, token);
                 if (
                   parsed == null ||
                   typeof parsed !== "object" ||
                   typeof parsed.access_token !== "string" ||
-                  parsed.access_token === ""
+                  parsed.access_token === "" ||
+                  (requireGrantedScopes &&
+                    typeof parsed.granted_scopes !== "string")
                 ) {
                   return null;
                 }
@@ -15030,11 +15035,26 @@ try {
                 ).buildAuthResponseFromParams(parsed);
               }
 
+              function allowsFedCMInDocument() {
+                var _w$document$permissio;
+                var policy =
+                  (_w$document$permissio = w.document.permissionsPolicy) != null
+                    ? _w$document$permissio
+                    : w.document.featurePolicy;
+                return (
+                  (policy == null
+                    ? void 0
+                    : policy.allowsFeature("identity-credentials-get")) !==
+                  false
+                );
+              }
+
               function isFedCMSupported() {
                 return (
                   importDefault("sdk.feature")("fedcm_enabled", true) &&
                   w.IdentityCredential !== undefined &&
-                  w.isSecureContext === true
+                  w.isSecureContext === true &&
+                  allowsFedCMInDocument()
                 );
               }
 
@@ -15073,13 +15093,29 @@ try {
               }
 
               function requestFedCMCredential(scope, options) {
+                var _w$navigator$userActi;
                 var provider = getProviderConfig(
                   scope != null ? { scope: scope } : undefined,
                 );
+                if (
+                  (options == null ? void 0 : options.returnScopes) === true
+                ) {
+                  provider.params = babelHelpers["extends"](
+                    {},
+                    provider.params,
+                    { return_scopes: true },
+                  );
+                }
 
+                var isPassiveMode =
+                  (options == null ? void 0 : options.passive) === true ||
+                  ((_w$navigator$userActi = w.navigator.userActivation) == null
+                    ? void 0
+                    : _w$navigator$userActi.isActive) !== true;
                 var requestOptions = {
                   identity: {
                     providers: [provider],
+                    mode: isPassiveMode ? "passive" : "active",
                   },
                 };
                 if ((options == null ? void 0 : options.context) != null) {
@@ -15122,6 +15158,8 @@ try {
                     try {
                       var authResponse = parseTokenToAuthResponse(
                         credential.token,
+                        (options == null ? void 0 : options.returnScopes) ===
+                          true,
                       );
                       if (authResponse == null) {
                         logFedCMError(
@@ -15153,9 +15191,7 @@ try {
                       "name" in error &&
                       error.name === "NotAllowedError"
                     ) {
-                      if (
-                        (options == null ? void 0 : options.passive) === true
-                      ) {
+                      if (isPassiveMode) {
                         importNamespace("sdk.LoggingUtils").logFedCMEvent(
                           logParams,
                           importNamespace("sdk.LoggingUtils").logEventName
@@ -15254,6 +15290,7 @@ try {
               "sdk.AuthStorageUtils",
               "sdk.AuthUtils",
               "sdk.Cookie",
+              "sdk.ErrorHandling",
               "sdk.FedCM",
               "sdk.Frictionless",
               "sdk.LoggingUtils",
@@ -15274,6 +15311,54 @@ try {
             ) {
               require("sdk.Frictionless");
               var LOGIN_COMPLETE_HEARTBEAT_TIMEOUT = 5 * 1000;
+              var FEDCM_LOGIN_OPTIONS = new Set([
+                "scope",
+                "return_scopes",
+                "cbt",
+                "logger_id",
+                "tp",
+              ]);
+
+              function canUseFedCMOptions(options) {
+                return ES(
+                  "Object",
+                  "entries",
+                  false,
+                  options != null ? options : {},
+                ).every(function every_$0(_ref) {
+                  var key = _ref[0],
+                    value = _ref[1];
+                  if (key === "config_id") {
+                    return value == null || value === "";
+                  }
+                  if (
+                    value == null ||
+                    (typeof value === "string" && value === "")
+                  ) {
+                    return true;
+                  }
+                  if (typeof value === "boolean" && value === false) {
+                    return true;
+                  }
+                  if (!FEDCM_LOGIN_OPTIONS.has(key)) {
+                    return false;
+                  }
+                  switch (key) {
+                    case "scope":
+                      return typeof value === "string";
+                    case "return_scopes":
+                      return typeof value === "boolean";
+                    case "tp":
+                      return value === "unspecified";
+                    case "cbt":
+                      return typeof value === "number";
+                    case "logger_id":
+                      return typeof value === "string";
+                    default:
+                      return false;
+                  }
+                });
+              }
 
               function login(cb, opts) {
                 if (opts && opts.perms && !opts.scope) {
@@ -15310,7 +15395,7 @@ try {
                 if (
                   importDefault("sdk.Runtime").getUseFedCM() &&
                   !canvas &&
-                  (opts == null ? void 0 : opts.config_id) == null
+                  canUseFedCMOptions(opts)
                 ) {
                   var fedcmLogParams = {
                     logger_id: opts == null ? void 0 : opts.logger_id,
@@ -15330,8 +15415,26 @@ try {
                     openPopup();
                     return;
                   }
-                  importNamespace("sdk.FedCM")
-                    .requestFedCMCredential(
+                  var fallbackOnException = function fallbackOnException() {
+                    importNamespace("sdk.LoggingUtils").logFedCMEvent(
+                      fedcmLogParams,
+                      importNamespace("sdk.LoggingUtils").logEventName
+                        .fedcmFallbackPopup,
+                      {
+                        reason: "exception",
+                      },
+                    );
+                    openPopup();
+                  };
+                  var notify =
+                    cb == null
+                      ? null
+                      : importDefault("sdk.ErrorHandling").unguard(cb);
+                  var credentialRequest;
+                  try {
+                    credentialRequest = importNamespace(
+                      "sdk.FedCM",
+                    ).requestFedCMCredential(
                       opts == null ? void 0 : opts.scope,
                       {
                         cbt: opts == null ? void 0 : opts.cbt,
@@ -15339,24 +15442,31 @@ try {
                         defaulted:
                           !importDefault("sdk.Runtime").getFedCMExplicitlySet(),
                         logger_id: opts == null ? void 0 : opts.logger_id,
+                        returnScopes:
+                          (opts == null ? void 0 : opts.return_scopes) === true,
                         tp: opts == null ? void 0 : opts.tp,
                       },
-                    )
-                    .then(function then_$0(result) {
+                    );
+                  } catch (_unused) {
+                    fallbackOnException();
+                    return;
+                  }
+                  credentialRequest
+                    .then(function credentialRequest_then_$0(result) {
                       if (result.status === "success") {
                         importNamespace("sdk.AuthUtils").removeLogoutState();
                         importNamespace("sdk.AuthUtils").setRevalidateTimer();
                         setAuthResponse(result.authResponse, "connected");
-                        cb == null ||
-                          cb({
+                        notify == null ||
+                          notify({
                             authResponse: result.authResponse,
                             status: "connected",
                           });
                       } else if (result.status === "user_cancelled") {
                         importNamespace("sdk.AuthUtils").setLogoutState();
                         setAuthResponse(null, "unknown");
-                        cb == null ||
-                          cb({ authResponse: null, status: "unknown" });
+                        notify == null ||
+                          notify({ authResponse: null, status: "unknown" });
                       } else {
                         importNamespace("sdk.LoggingUtils").logFedCMEvent(
                           fedcmLogParams,
@@ -15369,17 +15479,7 @@ try {
                         openPopup();
                       }
                     })
-                    ["catch"](function $0() {
-                      importNamespace("sdk.LoggingUtils").logFedCMEvent(
-                        fedcmLogParams,
-                        importNamespace("sdk.LoggingUtils").logEventName
-                          .fedcmFallbackPopup,
-                        {
-                          reason: "exception",
-                        },
-                      );
-                      openPopup();
-                    });
+                    ["catch"](fallbackOnException);
                   return;
                 }
 
@@ -21268,6 +21368,7 @@ try {
             "sdk.Auth-public",
             [
               "FB",
+              "asyncToGeneratorRuntime",
               "sdk.Auth",
               "sdk.Auth.LoginStatus",
               "sdk.AuthUtils",
@@ -21530,45 +21631,53 @@ try {
                         .fedcmPassiveStart,
                     );
 
-                    void importNamespace("sdk.FedCM")
-                      .requestFedCMCredential(
-                        importDefault("sdk.Runtime").getScope(),
-                        {
-                          mediation: "optional",
-                          passive: true,
-                          context:
-                            importDefault("sdk.Runtime").getFedCMContext(),
-                          tp: trackingPreference,
-                        },
-                      )
-                      .then(function then_$0(result) {
-                        importNamespace("sdk.LoggingUtils").logFedCMEvent(
-                          passiveLogParams,
-                          importNamespace("sdk.LoggingUtils").logEventName
-                            .fedcmPassiveResolved,
-                          {
-                            result_status: result.status,
-                          },
-                        );
-                        if (result.status === "success") {
-                          importNamespace("sdk.AuthUtils").removeLogoutState();
-                          importNamespace("sdk.AuthUtils").setRevalidateTimer();
-                          importDefault("sdk.Auth").setAuthResponse(
-                            result.authResponse,
-                            "connected",
+                    void require("asyncToGeneratorRuntime").asyncToGenerator(
+                      function* asyncToGeneratorRuntime_asyncToGenerator_$0() {
+                        try {
+                          var result = yield importNamespace(
+                            "sdk.FedCM",
+                          ).requestFedCMCredential(
+                            importDefault("sdk.Runtime").getScope(),
+                            {
+                              mediation: "optional",
+                              passive: true,
+                              context:
+                                importDefault("sdk.Runtime").getFedCMContext(),
+                              tp: trackingPreference,
+                            },
+                          );
+                          importNamespace("sdk.LoggingUtils").logFedCMEvent(
+                            passiveLogParams,
+                            importNamespace("sdk.LoggingUtils").logEventName
+                              .fedcmPassiveResolved,
+                            {
+                              result_status: result.status,
+                            },
+                          );
+                          if (result.status === "success") {
+                            importNamespace(
+                              "sdk.AuthUtils",
+                            ).removeLogoutState();
+                            importNamespace(
+                              "sdk.AuthUtils",
+                            ).setRevalidateTimer();
+                            importDefault("sdk.Auth").setAuthResponse(
+                              result.authResponse,
+                              "connected",
+                            );
+                          }
+                        } catch (_unused) {
+                          importNamespace("sdk.LoggingUtils").logFedCMEvent(
+                            passiveLogParams,
+                            importNamespace("sdk.LoggingUtils").logEventName
+                              .fedcmPassiveResolved,
+                            {
+                              result_status: "exception",
+                            },
                           );
                         }
-                      })
-                      ["catch"](function $0() {
-                        importNamespace("sdk.LoggingUtils").logFedCMEvent(
-                          passiveLogParams,
-                          importNamespace("sdk.LoggingUtils").logEventName
-                            .fedcmPassiveResolved,
-                          {
-                            result_status: "exception",
-                          },
-                        );
-                      });
+                      },
+                    )();
                   },
                 );
               }
@@ -27105,6 +27214,8 @@ try {
                 }
 
                 importDefault("sdk.Runtime").setFedCMExplicitlySet(false);
+                importDefault("sdk.Runtime").setFedCMMode("active");
+                importDefault("sdk.Runtime").setFedCMContext("signin");
 
                 if (
                   initOptions.fedCM === true ||
@@ -27604,7 +27715,7 @@ try {
           "debug.js") +
         '","stack":"' +
         (__fb_err.stackTrace || __fb_err.stack) +
-        '","revision":"1057788672","namespace":"FB","message":"' +
+        '","revision":"1057816379","namespace":"FB","message":"' +
         __fb_err.message +
         '"}}',
     );

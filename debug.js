@@ -1,4 +1,4 @@
-/*1796687556,,JIT Construction: v1057788672,en_US*/
+/*1796695001,,JIT Construction: v1057816379,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -3646,7 +3646,7 @@ this:
 typeof self!=='undefined'?
 self:
 {}
-);      __d("cr:1126",[],function(g,r,rd,rl,m,e){m.exports=require("TimeSliceImpl");});__d("cr:986633",[],function(g,r,rd,rl,m,e){m.exports=require("setTimeoutAcrossTransitionsBlue");});__d("cr:7391",[],function(g,r,rd,rl,m,e){m.exports=require("setTimeoutAcrossTransitionsWWW");});__d("cr:6640",[],function(g,r,rd,rl,m,e){m.exports=require("PromiseImpl");});__d("PromiseUsePolyfillSetImmediateGK",[],{"www_always_use_polyfill_setimmediate":false});__d("ImmediateImplementationExperiments",[],{"prefer_message_channel":true});__d("JSSDKCanvasPrefetcherConfig",[],{"enabled":true,"excludedAppIds":[144959615576466,768691303149786,320528941393723],"sampleRate":500});__d("JSSDKConfig",[],{"features":{"allow_non_canvas_app_events":false,"error_handling":{"rate":4},"e2e_ping_tracking":{"rate":0.1},"xd_timeout":{"rate":1,"value":60000},"use_bundle":false,"should_log_response_error":true,"popup_blocker_scribe_logging":{"rate":100},"https_only_enforce_starting":2538809200000,"https_only_learn_more":"https:\/\/developers.facebook.com\/blog\/post\/2018\/06\/08\/enforce-https-facebook-login\/","https_only_scribe_logging":{"rate":1},"log_perf":{"rate":0.001},"use_x_xd":{"rate":100},"cache_auth_response":{"rate":100},"oauth_funnel_logger_version":1,"force_popup_to_canvas_apps_with_id":[],"force_popup_to_all_canvas_app":false,"max_oauth_dialog_retries":{"rate":100,"value":10},"plugin_tags_blacklist":[],"idle_callback_wait_time_ms":3000,"chat_plugin_facade_timeout_ms":8000,"chat_plugin_facade_enabled_pageids":["102493178867330","107331571710078","1032787970130843","107771111665395","261907812360345","101305975654752","275483104252055","101664622285042","112682113428700","271628573687012","385757598521443","100545935690488"],"should_enable_ig_login_status_fetch":true,"log_cookies_usage":{"rate":0.1},"allow_shadow_dom_for_apps_with_id":[520916077950649,152351391599356,132081130190180,468663283258845,409976882430412,189845245141894,360467581347,274266067164],"allow_shadow_dom":true,"use_extended_dialog_path":{"rate":100},"use_oauth_subdomain":{"rate":100},"fedcm_enabled":true}});__d("JSSDKCssConfig",[],{"rules":".fb_hidden{position:absolute;top:-10000px;z-index:10001}.fb_reposition{overflow:hidden;position:relative}.fb_invisible{display:none}.fb_reset{background:none;border:0px;border-spacing:0;color:#000;cursor:auto;direction:ltr;font-family:lucida grande,tahoma,verdana,arial,sans-serif;font-size:11px;font-style:normal;font-variant:normal;font-weight:400;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal}.fb_reset>div{overflow:hidden}\u0040keyframes fb_transform{0\u0025{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}.fb_animate{animation:fb_transform .3s forwards}\n\n.fb_hidden{position:absolute;top:-10000px;z-index:10001}.fb_reposition{overflow:hidden;position:relative}.fb_invisible{display:none}.fb_reset{background:none;border:0px;border-spacing:0;color:#000;cursor:auto;direction:ltr;font-family:lucida grande,tahoma,verdana,arial,sans-serif;font-size:11px;font-style:normal;font-variant:normal;font-weight:400;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal}.fb_reset>div{overflow:hidden}\u0040keyframes fb_transform{0\u0025{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}.fb_animate{animation:fb_transform .3s forwards}\n\n.fb_dialog{background:#525252b3;position:absolute;top:-10000px;z-index:10001}.fb_dialog_advanced{border-radius:8px;padding:10px}.fb_dialog_content{background:#fff;color:#373737}.fb_dialog_close_icon{background:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/yq\/r\/IE9JII6Z1Ys.png) no-repeat scroll 0 0 transparent;cursor:pointer;display:block;height:15px;position:absolute;right:18px;top:17px;width:15px}.fb_dialog_mobile .fb_dialog_close_icon{left:5px;right:auto;top:5px}.fb_dialog_padding{background-color:transparent;position:absolute;width:1px;z-index:-1}.fb_dialog_close_icon:hover{background:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/yq\/r\/IE9JII6Z1Ys.png) no-repeat scroll 0 -15px transparent}.fb_dialog_close_icon:active{background:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/yq\/r\/IE9JII6Z1Ys.png) no-repeat scroll 0 -30px transparent}.fb_dialog_iframe{line-height:0}.fb_dialog_content .dialog_title{background:#6d84b4;border:1px solid #365899;color:#fff;font-size:14px;font-weight:700;margin:0}.fb_dialog_content .dialog_title>span{background:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/yd\/r\/Cou7n-nqK52.gif) no-repeat 5px 50\u0025;float:left;padding:5px 0 7px 26px}body.fb_hidden{height:100\u0025;left:0;margin:0;overflow:visible;position:absolute;top:-10000px;transform:none;width:100\u0025}.fb_dialog.fb_dialog_mobile.loading{background:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/ya\/r\/3rhSv5V8j3o.gif) #fff no-repeat 50\u0025 50\u0025;min-height:100\u0025;min-width:100\u0025;overflow:hidden;position:absolute;top:0;z-index:10001}.fb_dialog.fb_dialog_mobile.loading.centered{background:none;height:auto;min-height:initial;min-width:initial;width:auto}.fb_dialog.fb_dialog_mobile.loading.centered #fb_dialog_loader_spinner{width:100\u0025}.fb_dialog.fb_dialog_mobile.loading.centered .fb_dialog_content{background:none}.loading.centered #fb_dialog_loader_close{clear:both;color:#fff;display:block;font-size:18px;padding-top:20px}#fb-root #fb_dialog_ipad_overlay{background:#0006;inset:0;min-height:100\u0025;position:absolute;width:100\u0025;z-index:10000}#fb-root #fb_dialog_ipad_overlay.hidden{display:none}.fb_dialog.fb_dialog_mobile.loading iframe{visibility:hidden}.fb_dialog_mobile .fb_dialog_iframe{position:sticky;top:0}.fb_dialog_content .dialog_header{background:linear-gradient(from(#738aba),to(#2c4987));border-bottom:1px solid;border-color:#043b87;box-shadow:#fff 0 1px 1px -1px inset;color:#fff;font:700 14px Helvetica,sans-serif;text-overflow:ellipsis;text-shadow:rgba(0,30,84,.296875) 0px -1px 0px;vertical-align:middle;white-space:nowrap}.fb_dialog_content .dialog_header table{height:43px;width:100\u0025}.fb_dialog_content .dialog_header td.header_left{font-size:12px;padding-left:5px;vertical-align:middle;width:60px}.fb_dialog_content .dialog_header td.header_right{font-size:12px;padding-right:5px;vertical-align:middle;width:60px}.fb_dialog_content .touchable_button{background:linear-gradient(from(#4267B2),to(#2a4887));background-clip:padding-box;border:1px solid #29487d;border-radius:3px;display:inline-block;line-height:18px;margin-top:3px;max-width:85px;padding:4px 12px;position:relative}.fb_dialog_content .dialog_header .touchable_button input{background:none;border:none;color:#fff;font:700 12px Helvetica,sans-serif;margin:2px -12px;padding:2px 6px 3px;text-shadow:rgba(0,30,84,.296875) 0px -1px 0px}.fb_dialog_content .dialog_header .header_center{color:#fff;font-size:16px;font-weight:700;line-height:18px;text-align:center;vertical-align:middle}.fb_dialog_content .dialog_content{background:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/y9\/r\/jKEcVPZFk-2.gif) no-repeat 50\u0025 50\u0025;border:1px solid #4A4A4A;border-bottom:0;border-top:0;height:150px}.fb_dialog_content .dialog_footer{background:#f5f6f7;border:1px solid #4A4A4A;border-top-color:#ccc;height:40px}#fb_dialog_loader_close{float:left}.fb_dialog.fb_dialog_mobile .fb_dialog_close_icon{visibility:hidden}#fb_dialog_loader_spinner{animation:rotateSpinner 1.2s linear infinite;background-color:transparent;background-image:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/y2\/r\/onuUJj0tCqE.png);background-position:50\u0025 50\u0025;background-repeat:no-repeat;height:24px;width:24px}\u0040keyframes rotateSpinner{0\u0025{transform:rotate(0)}to{transform:rotate(360deg)}}\n\n.fb_iframe_widget{display:inline-block;position:relative}.fb_iframe_widget span{display:inline-block;position:relative;text-align:justify}.fb_iframe_widget iframe{position:absolute}.fb_iframe_widget_fluid_desktop,.fb_iframe_widget_fluid_desktop span,.fb_iframe_widget_fluid_desktop iframe{max-width:100\u0025}.fb_iframe_widget_fluid_desktop iframe{min-width:220px;position:relative}.fb_iframe_widget_lift{z-index:1}.fb_iframe_widget_fluid{display:inline}.fb_iframe_widget_fluid span{width:100\u0025}\n","components":["css:fb.css.base","css:fb.css.dialog","css:fb.css.iframewidget"]});__d("JSSDKRuntimeConfig",[],{"locale":"en_US","revision":"1057788672","rtl":false,"sdkab":null,"sdkns":"","sdkurl":"https:\/\/connect.facebook.net\/en_US\/sdk\/debug.js","scribeurl":"https:\/\/www.facebook.com\/platform\/scribe_endpoint.php\/"});__d("JSSDKXDConfig",[],{"XXdUrl":"\/x\/connect\/xd_arbiter\/?version=46","useCdn":true});__d("UrlMapConfig",[],{"www":"www.facebook.com","m":"m.facebook.com","business":"business.facebook.com","api":"api.facebook.com","api_read":"api-read.facebook.com","graph":"graph.facebook.com","an":"an.facebook.com","oauth":"oauth.facebook.com","fbcdn":"static.xx.fbcdn.net","cdn":"staticxx.facebook.com","graph_facebook":"graph.facebook.com","graph_gaming":"graph.fb.gg","graph_instagram":"graph.instagram.com","www_instagram":"www.instagram.com","social_plugin":"socialplugin.facebook.net"});__d("JSSDKShadowCssConfig",[],{"css:fb.shadow.css.fb_login_button":".fb_login_button_container{align-content:center;align-items:center;border:0;color:#fff;display:flex;font-family:Roboto,Freight Sans LF Pro,Helvetica,Arial,Lucida Grande,sans-serif;font-weight:700;margin:auto}.fb-button-main-element{display:flex;flex-wrap:nowrap;overflow:hidden}.fb-iframe-overlay{display:flex}.fb-button-main-element:hover{cursor:pointer}.fb-button-main-element:focus{filter:brightness(80\u0025)}.fb_button_label_element{align-items:center;display:flex;font-weight:700;justify-content:center}.fb_button_label{margin:auto;pointer-events:none}.fb_button_svg_logo{height:1.33em;margin-left:.4em;margin-right:.4em;padding:.065em}.login_fb_logo .f_logo_f{fill:transparent}.single_button_svg_logo{margin-bottom:.08em}\n"});                                                                                                                                     __d("Env",[],function $module_Env(global,require,requireDynamic,requireLazy,module,exports){
+);      __d("cr:1126",[],function(g,r,rd,rl,m,e){m.exports=require("TimeSliceImpl");});__d("cr:986633",[],function(g,r,rd,rl,m,e){m.exports=require("setTimeoutAcrossTransitionsBlue");});__d("cr:7391",[],function(g,r,rd,rl,m,e){m.exports=require("setTimeoutAcrossTransitionsWWW");});__d("cr:6640",[],function(g,r,rd,rl,m,e){m.exports=require("PromiseImpl");});__d("PromiseUsePolyfillSetImmediateGK",[],{"www_always_use_polyfill_setimmediate":false});__d("ImmediateImplementationExperiments",[],{"prefer_message_channel":true});__d("JSSDKCanvasPrefetcherConfig",[],{"enabled":true,"excludedAppIds":[144959615576466,768691303149786,320528941393723],"sampleRate":500});__d("JSSDKConfig",[],{"features":{"allow_non_canvas_app_events":false,"error_handling":{"rate":4},"e2e_ping_tracking":{"rate":0.1},"xd_timeout":{"rate":1,"value":60000},"use_bundle":false,"should_log_response_error":true,"popup_blocker_scribe_logging":{"rate":100},"https_only_enforce_starting":2538809200000,"https_only_learn_more":"https:\/\/developers.facebook.com\/blog\/post\/2018\/06\/08\/enforce-https-facebook-login\/","https_only_scribe_logging":{"rate":1},"log_perf":{"rate":0.001},"use_x_xd":{"rate":100},"cache_auth_response":{"rate":100},"oauth_funnel_logger_version":1,"force_popup_to_canvas_apps_with_id":[],"force_popup_to_all_canvas_app":false,"max_oauth_dialog_retries":{"rate":100,"value":10},"plugin_tags_blacklist":[],"idle_callback_wait_time_ms":3000,"chat_plugin_facade_timeout_ms":8000,"chat_plugin_facade_enabled_pageids":["102493178867330","107331571710078","1032787970130843","107771111665395","261907812360345","101305975654752","275483104252055","101664622285042","112682113428700","271628573687012","385757598521443","100545935690488"],"should_enable_ig_login_status_fetch":true,"log_cookies_usage":{"rate":0.1},"allow_shadow_dom_for_apps_with_id":[520916077950649,152351391599356,132081130190180,468663283258845,409976882430412,189845245141894,360467581347,274266067164],"allow_shadow_dom":true,"use_extended_dialog_path":{"rate":100},"use_oauth_subdomain":{"rate":100},"fedcm_enabled":true}});__d("JSSDKCssConfig",[],{"rules":".fb_hidden{position:absolute;top:-10000px;z-index:10001}.fb_reposition{overflow:hidden;position:relative}.fb_invisible{display:none}.fb_reset{background:none;border:0px;border-spacing:0;color:#000;cursor:auto;direction:ltr;font-family:lucida grande,tahoma,verdana,arial,sans-serif;font-size:11px;font-style:normal;font-variant:normal;font-weight:400;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal}.fb_reset>div{overflow:hidden}\u0040keyframes fb_transform{0\u0025{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}.fb_animate{animation:fb_transform .3s forwards}\n\n.fb_hidden{position:absolute;top:-10000px;z-index:10001}.fb_reposition{overflow:hidden;position:relative}.fb_invisible{display:none}.fb_reset{background:none;border:0px;border-spacing:0;color:#000;cursor:auto;direction:ltr;font-family:lucida grande,tahoma,verdana,arial,sans-serif;font-size:11px;font-style:normal;font-variant:normal;font-weight:400;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal}.fb_reset>div{overflow:hidden}\u0040keyframes fb_transform{0\u0025{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}.fb_animate{animation:fb_transform .3s forwards}\n\n.fb_dialog{background:#525252b3;position:absolute;top:-10000px;z-index:10001}.fb_dialog_advanced{border-radius:8px;padding:10px}.fb_dialog_content{background:#fff;color:#373737}.fb_dialog_close_icon{background:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/yq\/r\/IE9JII6Z1Ys.png) no-repeat scroll 0 0 transparent;cursor:pointer;display:block;height:15px;position:absolute;right:18px;top:17px;width:15px}.fb_dialog_mobile .fb_dialog_close_icon{left:5px;right:auto;top:5px}.fb_dialog_padding{background-color:transparent;position:absolute;width:1px;z-index:-1}.fb_dialog_close_icon:hover{background:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/yq\/r\/IE9JII6Z1Ys.png) no-repeat scroll 0 -15px transparent}.fb_dialog_close_icon:active{background:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/yq\/r\/IE9JII6Z1Ys.png) no-repeat scroll 0 -30px transparent}.fb_dialog_iframe{line-height:0}.fb_dialog_content .dialog_title{background:#6d84b4;border:1px solid #365899;color:#fff;font-size:14px;font-weight:700;margin:0}.fb_dialog_content .dialog_title>span{background:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/yd\/r\/Cou7n-nqK52.gif) no-repeat 5px 50\u0025;float:left;padding:5px 0 7px 26px}body.fb_hidden{height:100\u0025;left:0;margin:0;overflow:visible;position:absolute;top:-10000px;transform:none;width:100\u0025}.fb_dialog.fb_dialog_mobile.loading{background:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/ya\/r\/3rhSv5V8j3o.gif) #fff no-repeat 50\u0025 50\u0025;min-height:100\u0025;min-width:100\u0025;overflow:hidden;position:absolute;top:0;z-index:10001}.fb_dialog.fb_dialog_mobile.loading.centered{background:none;height:auto;min-height:initial;min-width:initial;width:auto}.fb_dialog.fb_dialog_mobile.loading.centered #fb_dialog_loader_spinner{width:100\u0025}.fb_dialog.fb_dialog_mobile.loading.centered .fb_dialog_content{background:none}.loading.centered #fb_dialog_loader_close{clear:both;color:#fff;display:block;font-size:18px;padding-top:20px}#fb-root #fb_dialog_ipad_overlay{background:#0006;inset:0;min-height:100\u0025;position:absolute;width:100\u0025;z-index:10000}#fb-root #fb_dialog_ipad_overlay.hidden{display:none}.fb_dialog.fb_dialog_mobile.loading iframe{visibility:hidden}.fb_dialog_mobile .fb_dialog_iframe{position:sticky;top:0}.fb_dialog_content .dialog_header{background:linear-gradient(from(#738aba),to(#2c4987));border-bottom:1px solid;border-color:#043b87;box-shadow:#fff 0 1px 1px -1px inset;color:#fff;font:700 14px Helvetica,sans-serif;text-overflow:ellipsis;text-shadow:rgba(0,30,84,.296875) 0px -1px 0px;vertical-align:middle;white-space:nowrap}.fb_dialog_content .dialog_header table{height:43px;width:100\u0025}.fb_dialog_content .dialog_header td.header_left{font-size:12px;padding-left:5px;vertical-align:middle;width:60px}.fb_dialog_content .dialog_header td.header_right{font-size:12px;padding-right:5px;vertical-align:middle;width:60px}.fb_dialog_content .touchable_button{background:linear-gradient(from(#4267B2),to(#2a4887));background-clip:padding-box;border:1px solid #29487d;border-radius:3px;display:inline-block;line-height:18px;margin-top:3px;max-width:85px;padding:4px 12px;position:relative}.fb_dialog_content .dialog_header .touchable_button input{background:none;border:none;color:#fff;font:700 12px Helvetica,sans-serif;margin:2px -12px;padding:2px 6px 3px;text-shadow:rgba(0,30,84,.296875) 0px -1px 0px}.fb_dialog_content .dialog_header .header_center{color:#fff;font-size:16px;font-weight:700;line-height:18px;text-align:center;vertical-align:middle}.fb_dialog_content .dialog_content{background:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/y9\/r\/jKEcVPZFk-2.gif) no-repeat 50\u0025 50\u0025;border:1px solid #4A4A4A;border-bottom:0;border-top:0;height:150px}.fb_dialog_content .dialog_footer{background:#f5f6f7;border:1px solid #4A4A4A;border-top-color:#ccc;height:40px}#fb_dialog_loader_close{float:left}.fb_dialog.fb_dialog_mobile .fb_dialog_close_icon{visibility:hidden}#fb_dialog_loader_spinner{animation:rotateSpinner 1.2s linear infinite;background-color:transparent;background-image:url(https:\/\/connect.facebook.net\/rsrc.php\/v4\/y2\/r\/onuUJj0tCqE.png);background-position:50\u0025 50\u0025;background-repeat:no-repeat;height:24px;width:24px}\u0040keyframes rotateSpinner{0\u0025{transform:rotate(0)}to{transform:rotate(360deg)}}\n\n.fb_iframe_widget{display:inline-block;position:relative}.fb_iframe_widget span{display:inline-block;position:relative;text-align:justify}.fb_iframe_widget iframe{position:absolute}.fb_iframe_widget_fluid_desktop,.fb_iframe_widget_fluid_desktop span,.fb_iframe_widget_fluid_desktop iframe{max-width:100\u0025}.fb_iframe_widget_fluid_desktop iframe{min-width:220px;position:relative}.fb_iframe_widget_lift{z-index:1}.fb_iframe_widget_fluid{display:inline}.fb_iframe_widget_fluid span{width:100\u0025}\n","components":["css:fb.css.base","css:fb.css.dialog","css:fb.css.iframewidget"]});__d("JSSDKRuntimeConfig",[],{"locale":"en_US","revision":"1057816379","rtl":false,"sdkab":null,"sdkns":"","sdkurl":"https:\/\/connect.facebook.net\/en_US\/sdk\/debug.js","scribeurl":"https:\/\/www.facebook.com\/platform\/scribe_endpoint.php\/"});__d("JSSDKXDConfig",[],{"XXdUrl":"\/x\/connect\/xd_arbiter\/?version=46","useCdn":true});__d("UrlMapConfig",[],{"www":"www.facebook.com","m":"m.facebook.com","business":"business.facebook.com","api":"api.facebook.com","api_read":"api-read.facebook.com","graph":"graph.facebook.com","an":"an.facebook.com","oauth":"oauth.facebook.com","fbcdn":"static.xx.fbcdn.net","cdn":"staticxx.facebook.com","graph_facebook":"graph.facebook.com","graph_gaming":"graph.fb.gg","graph_instagram":"graph.instagram.com","www_instagram":"www.instagram.com","social_plugin":"socialplugin.facebook.net"});__d("JSSDKShadowCssConfig",[],{"css:fb.shadow.css.fb_login_button":".fb_login_button_container{align-content:center;align-items:center;border:0;color:#fff;display:flex;font-family:Roboto,Freight Sans LF Pro,Helvetica,Arial,Lucida Grande,sans-serif;font-weight:700;margin:auto}.fb-button-main-element{display:flex;flex-wrap:nowrap;overflow:hidden}.fb-iframe-overlay{display:flex}.fb-button-main-element:hover{cursor:pointer}.fb-button-main-element:focus{filter:brightness(80\u0025)}.fb_button_label_element{align-items:center;display:flex;font-weight:700;justify-content:center}.fb_button_label{margin:auto;pointer-events:none}.fb_button_svg_logo{height:1.33em;margin-left:.4em;margin-right:.4em;padding:.065em}.login_fb_logo .f_logo_f{fill:transparent}.single_button_svg_logo{margin-bottom:.08em}\n"});                                                                                                                                     __d("Env",[],function $module_Env(global,require,requireDynamic,requireLazy,module,exports){
 
 var Env=
 
@@ -12404,6 +12404,126 @@ importDefault("FB").provide('AppEvents',importNamespace("sdk.AppEvents").AppEven
 var SDKAppEvents={init:init};var _default=
 
 SDKAppEvents;exports["default"]=_default;},98);
+                                                                                                                                                                                                                                                                                                              __d("Promise",["cr:6640"],function $module_Promise(global,require,importDefault,importNamespace,requireLazy,module,exports){
+
+'use strict';var _require;
+
+
+
+var Promise=(_require=
+require("cr:6640"))!=null?_require:global.Promise;
+
+if(!Promise.allSettled){
+Promise.allSettled=function(iterable){
+var arr;
+if((typeof Symbol==="function"?Symbol.iterator:"@@iterator")in iterable){
+arr=ES("Array","from",false,iterable);
+}else{
+return new Promise(function(){
+var e=new TypeError(
+'Promise.allSettled must be passed an iterable.'
+);
+void e.stack;
+throw e;
+});
+}
+
+var promises=Array(arr.length);var _loop=function _loop()
+
+
+{
+var value=arr[i];
+
+var isThenable=
+typeof value==='object'&&
+value!==null&&
+typeof value.then==='function';
+promises[i]=isThenable?
+new Promise(function(resolve,_reject){
+
+value.then(
+function onFulfilled(value){
+resolve({status:'fulfilled',value:value});
+},
+function onRejected(reason){
+resolve({status:'rejected',reason:reason});
+}
+);
+}):
+Promise.resolve({
+status:'fulfilled',
+value:value
+});
+};for(var i=0,len=arr.length;i<len;++i){_loop();}
+return Promise.all(promises);
+};
+}
+
+if(!Promise.prototype["finally"]){
+
+
+
+
+
+
+
+Promise.prototype["finally"]=function(
+
+
+
+
+
+
+onSettle)
+{
+return this.then(
+function then_$0(value){return Promise.resolve(onSettle()).then(function then_$0(){return value;});},
+function then_$1(error){return(
+Promise.resolve(onSettle()).then(function then_$0(){
+throw error;
+}));}
+);
+};
+}var _default=
+
+Promise;exports["default"]=_default;},98);
+                                                                                                                          __d("asyncToGeneratorRuntime",["Promise"],function $module_asyncToGeneratorRuntime(global,require,requireDynamic,requireLazy,module,exports){
+
+'use strict';var _require_closure_Promise;
+
+function asyncGeneratorStep(gen,resolve,reject,next,throwFn,key,arg){
+try{
+var info=gen[key](arg);
+var value=info.value;
+}catch(error){
+reject(error);
+return;
+}
+
+if(info.done){
+resolve(value);
+}else{
+(_require_closure_Promise||(_require_closure_Promise=require("Promise"))).resolve(value).then(next,throwFn);
+}
+}
+
+function asyncToGenerator(fn){
+return function(){
+var self=this,
+args=arguments;
+return new(_require_closure_Promise||(_require_closure_Promise=require("Promise")))(function(resolve,reject){
+var gen=fn.apply(self,args);
+function next(value){
+asyncGeneratorStep(gen,resolve,reject,next,throwFn,'next',value);
+}
+function throwFn(err){
+asyncGeneratorStep(gen,resolve,reject,next,throwFn,'throw',err);
+}
+
+next(undefined);
+});
+};
+}exports.asyncToGenerator=asyncToGenerator;},66);
                                                                                                                              __d("sdk.AuthState",["sdk.AuthUtils"],(function $module_sdk_AuthState(global,require,importDefault,importNamespace,requireLazy,module,exports){
 
 
@@ -13399,126 +13519,6 @@ return displayName;
 return null;
 }
 }exports.setDisplayName=setDisplayName;exports.getDisplayName=getDisplayName;},66);
-                                                                                                                                                                                                                                                                                                              __d("Promise",["cr:6640"],function $module_Promise(global,require,importDefault,importNamespace,requireLazy,module,exports){
-
-'use strict';var _require;
-
-
-
-var Promise=(_require=
-require("cr:6640"))!=null?_require:global.Promise;
-
-if(!Promise.allSettled){
-Promise.allSettled=function(iterable){
-var arr;
-if((typeof Symbol==="function"?Symbol.iterator:"@@iterator")in iterable){
-arr=ES("Array","from",false,iterable);
-}else{
-return new Promise(function(){
-var e=new TypeError(
-'Promise.allSettled must be passed an iterable.'
-);
-void e.stack;
-throw e;
-});
-}
-
-var promises=Array(arr.length);var _loop=function _loop()
-
-
-{
-var value=arr[i];
-
-var isThenable=
-typeof value==='object'&&
-value!==null&&
-typeof value.then==='function';
-promises[i]=isThenable?
-new Promise(function(resolve,_reject){
-
-value.then(
-function onFulfilled(value){
-resolve({status:'fulfilled',value:value});
-},
-function onRejected(reason){
-resolve({status:'rejected',reason:reason});
-}
-);
-}):
-Promise.resolve({
-status:'fulfilled',
-value:value
-});
-};for(var i=0,len=arr.length;i<len;++i){_loop();}
-return Promise.all(promises);
-};
-}
-
-if(!Promise.prototype["finally"]){
-
-
-
-
-
-
-
-Promise.prototype["finally"]=function(
-
-
-
-
-
-
-onSettle)
-{
-return this.then(
-function then_$0(value){return Promise.resolve(onSettle()).then(function then_$0(){return value;});},
-function then_$1(error){return(
-Promise.resolve(onSettle()).then(function then_$0(){
-throw error;
-}));}
-);
-};
-}var _default=
-
-Promise;exports["default"]=_default;},98);
-                                                                                                                          __d("asyncToGeneratorRuntime",["Promise"],function $module_asyncToGeneratorRuntime(global,require,requireDynamic,requireLazy,module,exports){
-
-'use strict';var _require_closure_Promise;
-
-function asyncGeneratorStep(gen,resolve,reject,next,throwFn,key,arg){
-try{
-var info=gen[key](arg);
-var value=info.value;
-}catch(error){
-reject(error);
-return;
-}
-
-if(info.done){
-resolve(value);
-}else{
-(_require_closure_Promise||(_require_closure_Promise=require("Promise"))).resolve(value).then(next,throwFn);
-}
-}
-
-function asyncToGenerator(fn){
-return function(){
-var self=this,
-args=arguments;
-return new(_require_closure_Promise||(_require_closure_Promise=require("Promise")))(function(resolve,reject){
-var gen=fn.apply(self,args);
-function next(value){
-asyncGeneratorStep(gen,resolve,reject,next,throwFn,'next',value);
-}
-function throwFn(err){
-asyncGeneratorStep(gen,resolve,reject,next,throwFn,'throw',err);
-}
-
-next(undefined);
-});
-};
-}exports.asyncToGenerator=asyncToGenerator;},66);
                                                                                                                       __d("promiseDone",["ErrorPubSub","PromiseAnnotate","asyncToGeneratorRuntime","getErrorSafe"],function $module_promiseDone(global,require,importDefault,importNamespace,requireLazy,module,exports){var _importNamespace_closure_PromiseAnnotate;var _importDefault_closure_ErrorPubSub;
 
 
@@ -14436,7 +14436,7 @@ authResponse,
 params)
 {
 var result=authResponse;
-if(params.granted_scopes){
+if(typeof params.granted_scopes==='string'){
 result=babelHelpers["extends"]({},
 result,{
 grantedScopes:params.granted_scopes});
@@ -14700,6 +14700,12 @@ var w=
 
 
 
+
+
+
+
+
+
 window;
 
 
@@ -14708,21 +14714,29 @@ window;
 
 
 
-function parseTokenToAuthResponse(token){
+function parseTokenToAuthResponse(
+token,
+requireGrantedScopes)
+{if(requireGrantedScopes===void 0){requireGrantedScopes=false;}
 var parsed=ES("JSON","parse",false,token);
 if(
 parsed==null||
 typeof parsed!=='object'||
 typeof parsed.access_token!=='string'||
-parsed.access_token==='')
+parsed.access_token===''||
+
+
+requireGrantedScopes&&typeof parsed.granted_scopes!=='string')
 {
 return null;
 }
 return importNamespace("sdk.AuthResponseBuilder").buildAuthResponseFromParams(parsed);
 }
 
-
-
+function allowsFedCMInDocument(){var _w$document$permissio;
+var policy=(_w$document$permissio=w.document.permissionsPolicy)!=null?_w$document$permissio:w.document.featurePolicy;
+return(policy==null?void 0:policy.allowsFeature('identity-credentials-get'))!==false;
+}
 
 
 
@@ -14732,7 +14746,8 @@ function isFedCMSupported(){
 return(
 importDefault("sdk.feature")('fedcm_enabled',true)&&
 w.IdentityCredential!==undefined&&
-w.isSecureContext===true);
+w.isSecureContext===true&&
+allowsFedCMInDocument());
 
 }
 
@@ -14796,15 +14811,26 @@ options)
 
 
 
-{
-var provider=getProviderConfig(scope!=null?{scope:scope}:undefined);
 
+{var _w$navigator$userActi;
+var provider=getProviderConfig(scope!=null?{scope:scope}:undefined);
+if((options==null?void 0:options.returnScopes)===true){
+provider.params=babelHelpers["extends"]({},provider.params,{return_scopes:true});
+}
+
+var isPassiveMode=
+(options==null?void 0:options.passive)===true||((_w$navigator$userActi=w.navigator.userActivation)==null?void 0:_w$navigator$userActi.isActive)!==true;
 var requestOptions=
+
+
+
+
 
 
 {
 identity:{
-providers:[provider]
+providers:[provider],
+mode:isPassiveMode?'passive':'active'
 }
 };
 if((options==null?void 0:options.context)!=null){
@@ -14834,7 +14860,10 @@ logFedCMError(logParams,'InvalidCredential','Missing token');
 return{status:'error',error:'Invalid credential'};
 }
 try{
-var authResponse=parseTokenToAuthResponse(credential.token);
+var authResponse=parseTokenToAuthResponse(
+credential.token,
+(options==null?void 0:options.returnScopes)===true
+);
 if(authResponse==null){
 logFedCMError(logParams,'InvalidCredential','Malformed token');
 return{status:'error',error:'Invalid credential'};
@@ -14853,7 +14882,7 @@ typeof error==='object'&&
 'name'in error&&
 error.name==='NotAllowedError')
 {
-if((options==null?void 0:options.passive)===true){
+if(isPassiveMode){
 importNamespace("sdk.LoggingUtils").logFedCMEvent(logParams,importNamespace("sdk.LoggingUtils").logEventName.fedcmDismissed);
 return{status:'dismissed'};
 }
@@ -14915,7 +14944,8 @@ error_message:errorMessage},
 behavioral)
 );
 }exports.CONFIG_URL=CONFIG_URL;exports.isFedCMSupported=isFedCMSupported;exports.getProviderConfig=getProviderConfig;exports.processCredential=processCredential;exports.requestFedCMCredential=requestFedCMCredential;},98);
-                                                                                                                             __d("sdk.Auth",["Log","UrlMap","isStringNullOrEmpty","sdk.AuthResponseBuilder","sdk.AuthState","sdk.AuthStorageUtils","sdk.AuthUtils","sdk.Cookie","sdk.FedCM","sdk.Frictionless","sdk.LoggingUtils","sdk.Runtime","sdk.Scribe","sdk.SignedRequest","sdk.URI","sdk.ui"],function $module_sdk_Auth(global,require,importDefault,importNamespace,requireLazy,module,exports){
+                                                                                                                             __d("sdk.Auth",["Log","UrlMap","isStringNullOrEmpty","sdk.AuthResponseBuilder","sdk.AuthState","sdk.AuthStorageUtils","sdk.AuthUtils","sdk.Cookie","sdk.ErrorHandling","sdk.FedCM","sdk.Frictionless","sdk.LoggingUtils","sdk.Runtime","sdk.Scribe","sdk.SignedRequest","sdk.URI","sdk.ui"],function $module_sdk_Auth(global,require,importDefault,importNamespace,requireLazy,module,exports){
+
 
 
 
@@ -14963,6 +14993,44 @@ behavioral)
 
 require('sdk.Frictionless');
 var LOGIN_COMPLETE_HEARTBEAT_TIMEOUT=5*1000;
+var FEDCM_LOGIN_OPTIONS=new Set([
+'scope',
+'return_scopes',
+'cbt',
+'logger_id',
+'tp']
+);
+
+function canUseFedCMOptions(options){
+return ES("Object","entries",false,options!=null?options:{}).every(function every_$0(_ref){var key=_ref[0],value=_ref[1];
+if(key==='config_id'){
+return value==null||value==='';
+}
+if(value==null||typeof value==='string'&&value===''){
+return true;
+}
+if(typeof value==='boolean'&&value===false){
+return true;
+}
+if(!FEDCM_LOGIN_OPTIONS.has(key)){
+return false;
+}
+switch(key){
+case'scope':
+return typeof value==='string';
+case'return_scopes':
+return typeof value==='boolean';
+case'tp':
+return value==='unspecified';
+case'cbt':
+return typeof value==='number';
+case'logger_id':
+return typeof value==='string';
+default:
+return false;
+}
+});
+}
 
 
 function login(cb,opts){
@@ -14991,7 +15059,7 @@ cb
 };
 
 
-if(importDefault("sdk.Runtime").getUseFedCM()&&!canvas&&(opts==null?void 0:opts.config_id)==null){
+if(importDefault("sdk.Runtime").getUseFedCM()&&!canvas&&canUseFedCMOptions(opts)){
 var fedcmLogParams={
 logger_id:opts==null?void 0:opts.logger_id,
 cbt:opts==null?void 0:opts.cbt,
@@ -15008,23 +15076,38 @@ importNamespace("sdk.LoggingUtils").logFedCMEvent(fedcmLogParams,importNamespace
 openPopup();
 return;
 }
-importNamespace("sdk.FedCM").requestFedCMCredential(opts==null?void 0:opts.scope,{
+var fallbackOnException=function fallbackOnException(){
+importNamespace("sdk.LoggingUtils").logFedCMEvent(fedcmLogParams,importNamespace("sdk.LoggingUtils").logEventName.fedcmFallbackPopup,{
+reason:'exception'
+});
+openPopup();
+};
+var notify=cb==null?null:importDefault("sdk.ErrorHandling").unguard(cb);
+var credentialRequest;
+try{
+credentialRequest=importNamespace("sdk.FedCM").requestFedCMCredential(opts==null?void 0:opts.scope,{
 cbt:opts==null?void 0:opts.cbt,
 context:importDefault("sdk.Runtime").getFedCMContext(),
 defaulted:!importDefault("sdk.Runtime").getFedCMExplicitlySet(),
 logger_id:opts==null?void 0:opts.logger_id,
+returnScopes:(opts==null?void 0:opts.return_scopes)===true,
 tp:opts==null?void 0:opts.tp
-}).
-then(function then_$0(result){
+});
+}catch(_unused){
+fallbackOnException();
+return;
+}
+credentialRequest.
+then(function credentialRequest_then_$0(result){
 if(result.status==='success'){
 importNamespace("sdk.AuthUtils").removeLogoutState();
 importNamespace("sdk.AuthUtils").setRevalidateTimer();
 setAuthResponse(result.authResponse,'connected');
-cb==null||cb({authResponse:result.authResponse,status:'connected'});
+notify==null||notify({authResponse:result.authResponse,status:'connected'});
 }else if(result.status==='user_cancelled'){
 importNamespace("sdk.AuthUtils").setLogoutState();
 setAuthResponse(null,'unknown');
-cb==null||cb({authResponse:null,status:'unknown'});
+notify==null||notify({authResponse:null,status:'unknown'});
 }else{
 importNamespace("sdk.LoggingUtils").logFedCMEvent(fedcmLogParams,importNamespace("sdk.LoggingUtils").logEventName.fedcmFallbackPopup,{
 reason:result.status
@@ -15032,12 +15115,7 @@ reason:result.status
 openPopup();
 }
 })["catch"](
-function $0(){
-importNamespace("sdk.LoggingUtils").logFedCMEvent(fedcmLogParams,importNamespace("sdk.LoggingUtils").logEventName.fedcmFallbackPopup,{
-reason:'exception'
-});
-openPopup();
-});
+fallbackOnException);
 return;
 }
 
@@ -20973,7 +21051,7 @@ payload:events
 displayFn(call);
 return call.dialog;
 }exports["default"]=ui;},98);
-                                                                                                                             __d("sdk.Auth-public",["FB","sdk.Auth","sdk.Auth.LoginStatus","sdk.AuthUtils","sdk.Event","sdk.FedCM","sdk.LoggingUtils","sdk.Runtime","sdk.ui","sdk.warnInsecure"],function $module_sdk_Auth_public(global,require,importDefault,importNamespace,requireLazy,module,exports){
+                                                                                                                             __d("sdk.Auth-public",["FB","asyncToGeneratorRuntime","sdk.Auth","sdk.Auth.LoginStatus","sdk.AuthUtils","sdk.Event","sdk.FedCM","sdk.LoggingUtils","sdk.Runtime","sdk.ui","sdk.warnInsecure"],function $module_sdk_Auth_public(global,require,importDefault,importNamespace,requireLazy,module,exports){
 
 
 
@@ -21112,13 +21190,14 @@ return;
 
 importNamespace("sdk.LoggingUtils").logFedCMEvent(passiveLogParams,importNamespace("sdk.LoggingUtils").logEventName.fedcmPassiveStart);
 
-void importNamespace("sdk.FedCM").requestFedCMCredential(importDefault("sdk.Runtime").getScope(),{
+void require("asyncToGeneratorRuntime").asyncToGenerator(function*asyncToGeneratorRuntime_asyncToGenerator_$0(){
+try{
+var result=yield importNamespace("sdk.FedCM").requestFedCMCredential(importDefault("sdk.Runtime").getScope(),{
 mediation:'optional',
 passive:true,
 context:importDefault("sdk.Runtime").getFedCMContext(),
 tp:trackingPreference
-}).
-then(function then_$0(result){
+});
 importNamespace("sdk.LoggingUtils").logFedCMEvent(passiveLogParams,importNamespace("sdk.LoggingUtils").logEventName.fedcmPassiveResolved,{
 result_status:result.status
 });
@@ -21127,12 +21206,12 @@ importNamespace("sdk.AuthUtils").removeLogoutState();
 importNamespace("sdk.AuthUtils").setRevalidateTimer();
 importDefault("sdk.Auth").setAuthResponse(result.authResponse,'connected');
 }
-})["catch"](
-function $0(){
+}catch(_unused){
 importNamespace("sdk.LoggingUtils").logFedCMEvent(passiveLogParams,importNamespace("sdk.LoggingUtils").logEventName.fedcmPassiveResolved,{
 result_status:'exception'
 });
-});
+}
+})();
 });
 }
 
@@ -26271,6 +26350,8 @@ importDefault("sdk.Runtime").setKidDirectedSite(true);
 
 
 importDefault("sdk.Runtime").setFedCMExplicitlySet(false);
+importDefault("sdk.Runtime").setFedCMMode('active');
+importDefault("sdk.Runtime").setFedCMContext('signin');
 
 if(
 initOptions.fedCM===true||
@@ -26742,4 +26823,4 @@ importDefault("sdk.Runtime").setIsVersioned(true);}),35);
 
 if(window.FB&&window.FB.__buffer){
 window.__buffer=babelHelpers["extends"]({},window.FB.__buffer);
-}    }  }).call(global);})();} catch (__fb_err) {var __fb_i = new Image();__fb_i.crossOrigin = 'anonymous';__fb_i.dataset.testid = 'fbSDKErrorReport';__fb_i.src='https://www.facebook.com/platform/scribe_endpoint.php/?c=jssdk_error&m='+encodeURIComponent('{"error":"LOAD", "extra": {"name":"'+__fb_err.name+'","line":"'+(__fb_err.lineNumber||__fb_err.line)+'","script":"'+(__fb_err.fileName||__fb_err.sourceURL||__fb_err.script||"debug.js")+'","stack":"'+(__fb_err.stackTrace||__fb_err.stack)+'","revision":"1057788672","namespace":"FB","message":"'+__fb_err.message+'"}}');document.body.appendChild(__fb_i);}
+}    }  }).call(global);})();} catch (__fb_err) {var __fb_i = new Image();__fb_i.crossOrigin = 'anonymous';__fb_i.dataset.testid = 'fbSDKErrorReport';__fb_i.src='https://www.facebook.com/platform/scribe_endpoint.php/?c=jssdk_error&m='+encodeURIComponent('{"error":"LOAD", "extra": {"name":"'+__fb_err.name+'","line":"'+(__fb_err.lineNumber||__fb_err.line)+'","script":"'+(__fb_err.fileName||__fb_err.sourceURL||__fb_err.script||"debug.js")+'","stack":"'+(__fb_err.stackTrace||__fb_err.stack)+'","revision":"1057816379","namespace":"FB","message":"'+__fb_err.message+'"}}');document.body.appendChild(__fb_i);}
