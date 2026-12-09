@@ -1,4 +1,4 @@
-/*1796777835,,JIT Construction: v1058029178,en_US*/
+/*1796792204,,JIT Construction: v1058071693,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -3771,7 +3771,7 @@ try {
           });
           __d("JSSDKRuntimeConfig", [], {
             locale: "en_US",
-            revision: "1058029178",
+            revision: "1058071693",
             rtl: false,
             sdkab: null,
             sdkns: "",
@@ -16129,8 +16129,8 @@ try {
               var _JSONRPC = (function () {
                 function JSONRPC(write) {
                   var _this = this;
-                  this.$JSONRPC_counter = 0;
-                  this.$JSONRPC_callbacks = {};
+                  this.$JSONRPC$p_counter = 0;
+                  this.$JSONRPC$p_callbacks = {};
 
                   this.remote = function (context) {
                     _this.$JSONRPC_context = context;
@@ -16162,9 +16162,9 @@ try {
                     }
 
                     if (typeof args[args.length - 1] === "function") {
-                      message.id = ++_this2.$JSONRPC_counter;
+                      message.id = ++_this2.$JSONRPC$p_counter;
 
-                      _this2.$JSONRPC_callbacks[message.id] = args.pop();
+                      _this2.$JSONRPC$p_callbacks[message.id] = args.pop();
                     }
 
                     message.params = args;
@@ -16180,7 +16180,7 @@ try {
                   var id = rpc.id;
 
                   if (!rpc.method) {
-                    if (!this.$JSONRPC_callbacks[id]) {
+                    if (!this.$JSONRPC$p_callbacks[id]) {
                       importNamespace("Log").warn(
                         "Could not find callback %s",
                         id,
@@ -16188,9 +16188,9 @@ try {
                       return;
                     }
 
-                    var callback = this.$JSONRPC_callbacks[id];
+                    var callback = this.$JSONRPC$p_callbacks[id];
 
-                    delete this.$JSONRPC_callbacks[id];
+                    delete this.$JSONRPC$p_callbacks[id];
 
                     delete rpc.id;
                     delete rpc.jsonrpc;
@@ -27714,7 +27714,7 @@ try {
           "debug.js") +
         '","stack":"' +
         (__fb_err.stackTrace || __fb_err.stack) +
-        '","revision":"1058029178","namespace":"FB","message":"' +
+        '","revision":"1058071693","namespace":"FB","message":"' +
         __fb_err.message +
         '"}}',
     );
