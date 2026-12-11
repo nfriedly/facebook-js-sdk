@@ -1,4 +1,4 @@
-/*1796932599,,JIT Construction: v1058389374,en_US*/
+/*1796951063,,JIT Construction: v1058448691,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -3771,7 +3771,7 @@ try {
           });
           __d("JSSDKRuntimeConfig", [], {
             locale: "en_US",
-            revision: "1058389374",
+            revision: "1058448691",
             rtl: false,
             sdkab: null,
             sdkns: "",
@@ -17928,6 +17928,7 @@ try {
                   };
                 return ApiBatcher;
               })();
+              _ApiBatcher.DEFAULT_BATCH_APP_ID = DEFAULT_BATCH_APP_ID;
               exports["default"] = _ApiBatcher;
             },
             98,
@@ -18078,16 +18079,20 @@ try {
                 return result;
               }
 
-              function execute(url, method, params, cb, additionalArgs) {
-                if (additionalArgs === void 0) {
-                  additionalArgs = { withCredentials: false };
-                }
-                if (
+              function hasPathTraversal(url) {
+                return (
                   ES(url, "includes", true, "/../") ||
                   ES(url, "includes", true, "/..\\") ||
                   ES(url, "includes", true, "\\../") ||
                   ES(url, "includes", true, "\\..\\")
-                ) {
+                );
+              }
+
+              function execute(url, method, params, cb, additionalArgs) {
+                if (additionalArgs === void 0) {
+                  additionalArgs = { withCredentials: false };
+                }
+                if (hasPathTraversal(url)) {
                   importNamespace("Log").error(
                     "CORSRequest.execute(): path traversal is not allowed.",
                   );
@@ -18153,6 +18158,7 @@ try {
 
               var CORSRequest = {
                 execute: execute,
+                hasPathTraversal: hasPathTraversal,
               };
               var _default = CORSRequest;
               exports["default"] = _default;
@@ -18171,6 +18177,7 @@ try {
               "QueryString",
               "UrlMap",
               "flattenObject",
+              "sdk.safelyParseResponse",
             ],
             function $module_ApiClient(
               global,
@@ -18181,6 +18188,7 @@ try {
               module,
               exports,
             ) {
+              var _excluded = ["access_token", "method"];
               var _importNamespace_Log;
 
               var accessToken;
@@ -18190,6 +18198,8 @@ try {
               var withCredentials = false;
 
               var MAX_QUERYSTRING_LENGTH = 2000;
+              var maxGetURLLength = MAX_QUERYSTRING_LENGTH;
+              var sendLongGetsAsBatch = false;
 
               var READONLYCALLS = {
                 fql_query: true,
@@ -18368,7 +18378,22 @@ try {
                   uri = _ApiClientUtils$parse.uri;
                 var method = params.method;
 
+                if ("_fb_domain" in params) {
+                  ApiClient.setKeptQueryParams(["_fb_domain"]);
+                }
+
                 if (requestIsTooLargeForGet(uri, method)) {
+                  if (
+                    sendLongGetsAsBatch &&
+                    !uri.getDomain() &&
+                    params.transport !== "chunked" &&
+                    !importDefault("CORSRequest").hasPathTraversal(
+                      uri.getPath(),
+                    )
+                  ) {
+                    requestUsingSingleBatch(uri, params, callback);
+                    return;
+                  }
                   method = "post";
                 }
 
@@ -18379,9 +18404,6 @@ try {
                       uri.getPath();
 
                 var requestIndex = requestCounter++;
-                if ("_fb_domain" in params) {
-                  ApiClient.setKeptQueryParams(["_fb_domain"]);
-                }
                 ApiClient.inform("request.prepare", url, params, requestIndex);
 
                 request(
@@ -18405,6 +18427,94 @@ try {
                     );
                   },
                 );
+              }
+
+              function requestUsingSingleBatch(uri, params, callback) {
+                var requestIndex = requestCounter++;
+                ApiClient.inform(
+                  "request.prepare",
+                  importNamespace("UrlMap").resolve("graph_domain") +
+                    uri.getPath(),
+                  params,
+                  requestIndex,
+                );
+
+                var _flattenObject = importDefault("flattenObject")(
+                    babelHelpers["extends"]({}, defaultParams, params),
+                  ),
+                  accessTokenParam = _flattenObject.access_token,
+                  _method = _flattenObject.method,
+                  queryData = babelHelpers.objectWithoutPropertiesLoose(
+                    _flattenObject,
+                    _excluded,
+                  );
+                var batchParams = {
+                  batch: [
+                    {
+                      method: "get",
+                      relative_url: importDefault("QueryString").appendToUrl(
+                        uri.getPath(),
+                        queryData,
+                      ),
+                    },
+                  ],
+
+                  include_headers: false,
+                  batch_app_id:
+                    clientID ||
+                    importDefault("ApiBatcher").DEFAULT_BATCH_APP_ID,
+                  method: "post",
+                };
+
+                batchParams.access_token = accessTokenParam;
+                keptQueryParams.forEach(
+                  function keptQueryParams_forEach_$0(name) {
+                    if (queryData[name] != null) {
+                      batchParams[name] = queryData[name];
+                    }
+                  },
+                );
+
+                request(
+                  importNamespace("UrlMap").resolve("graph_domain") + "/",
+                  "post",
+                  batchParams,
+                  function request_$3(response, done) {
+                    return inspect(
+                      callback,
+                      uri.getPath(),
+                      "get",
+                      params,
+                      Date.now(),
+                      requestIndex,
+                      unwrapSingleBatchResponse(response),
+                      done,
+                    );
+                  },
+                );
+              }
+
+              function unwrapSingleBatchResponse(response) {
+                if (!Array.isArray(response)) {
+                  return response;
+                }
+                var result = response[0];
+                var body =
+                  result != null && typeof result === "object"
+                    ? result.body
+                    : null;
+                var parsed = importDefault("sdk.safelyParseResponse")(
+                  typeof body === "string" ? body : null,
+                );
+
+                return parsed != null &&
+                  typeof parsed === "object" &&
+                  !Array.isArray(parsed)
+                  ? babelHelpers["extends"]({}, parsed)
+                  : babelHelpers["extends"](
+                      {},
+                      importDefault("sdk.safelyParseResponse").ERROR,
+                    );
               }
 
               function scheduleBatchCall() {
@@ -18538,6 +18648,14 @@ try {
                   ) {
                     maxConcurrentRequests = value;
                   },
+                  setMaxGetURLLength: function setMaxGetURLLength(length) {
+                    maxGetURLLength = length;
+                  },
+                  setSendLongGetsAsBatch: function setSendLongGetsAsBatch(
+                    enabled,
+                  ) {
+                    sendLongGetsAsBatch = enabled;
+                  },
                   setKeptQueryParams: function setKeptQueryParams(params) {
                     keptQueryParams = params;
                   },
@@ -18557,8 +18675,7 @@ try {
 
               function requestIsTooLargeForGet(uri, method) {
                 return (
-                  uri.toString().length > MAX_QUERYSTRING_LENGTH &&
-                  method === "get"
+                  uri.toString().length > maxGetURLLength && method === "get"
                 );
               }
               var _default = ApiClient;
@@ -27710,7 +27827,7 @@ try {
           "debug.js") +
         '","stack":"' +
         (__fb_err.stackTrace || __fb_err.stack) +
-        '","revision":"1058389374","namespace":"FB","message":"' +
+        '","revision":"1058448691","namespace":"FB","message":"' +
         __fb_err.message +
         '"}}',
     );
