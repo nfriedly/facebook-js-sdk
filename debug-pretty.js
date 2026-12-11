@@ -1,4 +1,4 @@
-/*1796957801,,JIT Construction: v1058460987,en_US*/
+/*1796965001,,JIT Construction: v1058503195,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -714,12 +714,14 @@ try {
                     throw new TypeError("predicate must be a function");
                   }
 
-                  var index = ES6ArrayPrototype.findIndex.call(
-                    this,
-                    predicate,
-                    thisArg,
-                  );
-                  return index === -1 ? void 0 : this[index];
+                  var list = Object(this);
+                  var length = list.length >>> 0;
+                  for (var i = 0; i < length; i++) {
+                    if (predicate.call(thisArg, list[i], i, list)) {
+                      return this[i];
+                    }
+                  }
+                  return void 0;
                 },
 
                 findIndex: function findIndex(predicate, thisArg) {
@@ -3771,7 +3773,7 @@ try {
           });
           __d("JSSDKRuntimeConfig", [], {
             locale: "en_US",
-            revision: "1058460987",
+            revision: "1058503195",
             rtl: false,
             sdkab: null,
             sdkns: "",
@@ -20890,7 +20892,6 @@ try {
                       ? "centered"
                       : "",
                   };
-
                   call.root = importDefault("sdk.Dialog").create(dialogOptions);
                   if (!call.hideLoader) {
                     importDefault("sdk.Dialog").showLoader(
@@ -27246,6 +27247,60 @@ try {
                 return null;
               }
 
+              function applyFedCMOption(initOptions) {
+                importDefault("sdk.Runtime").setFedCMExplicitlySet(false);
+                importDefault("sdk.Runtime").setFedCMMode("active");
+                importDefault("sdk.Runtime").setFedCMContext("signin");
+
+                if (
+                  initOptions.fedCM === true ||
+                  initOptions.fedCM === "true" ||
+                  initOptions.fedCM === "1" ||
+                  (initOptions.fedCM != null &&
+                    typeof initOptions.fedCM === "object")
+                ) {
+                  importDefault("sdk.Runtime").setUseFedCM(true);
+                  importDefault("sdk.Runtime").setFedCMExplicitlySet(true);
+
+                  var fedCMConfig =
+                    typeof initOptions.fedCM === "object"
+                      ? initOptions.fedCM
+                      : {};
+
+                  if (fedCMConfig.autoPrompt) {
+                    importDefault("sdk.Runtime").setFedCMMode("passive");
+                  }
+
+                  if (
+                    fedCMConfig.context === "signin" ||
+                    fedCMConfig.context === "signup" ||
+                    fedCMConfig.context === "use"
+                  ) {
+                    importDefault("sdk.Runtime").setFedCMContext(
+                      fedCMConfig.context,
+                    );
+                  } else if (fedCMConfig.context != null) {
+                    importNamespace("Log").warn(
+                      'Invalid fedCM.context: "%s". Must be "signin", "signup", or "use".',
+                      fedCMConfig.context,
+                    );
+                  }
+                } else if (
+                  initOptions.fedCM === false ||
+                  initOptions.fedCM === "false" ||
+                  initOptions.fedCM === 0 ||
+                  initOptions.fedCM === "0" ||
+                  initOptions.fedCM === ""
+                ) {
+                  importDefault("sdk.Runtime").setUseFedCM(false);
+                  importDefault("sdk.Runtime").setFedCMExplicitlySet(true);
+                } else if (initOptions.fedCM != null) {
+                  importNamespace("Log").warn(
+                    "Invalid fedCM value. Must be true, false, or an options object.",
+                  );
+                }
+              }
+
               function init(options) {
                 if (importDefault("sdk.Runtime").getInitialized()) {
                   importNamespace("Log").warn(
@@ -27325,57 +27380,7 @@ try {
                   importDefault("sdk.Runtime").setKidDirectedSite(true);
                 }
 
-                importDefault("sdk.Runtime").setFedCMExplicitlySet(false);
-                importDefault("sdk.Runtime").setFedCMMode("active");
-                importDefault("sdk.Runtime").setFedCMContext("signin");
-
-                if (
-                  initOptions.fedCM === true ||
-                  initOptions.fedCM === "true" ||
-                  initOptions.fedCM === "1" ||
-                  (initOptions.fedCM != null &&
-                    typeof initOptions.fedCM === "object")
-                ) {
-                  importDefault("sdk.Runtime").setUseFedCM(true);
-                  importDefault("sdk.Runtime").setFedCMExplicitlySet(true);
-
-                  var fedCMConfig =
-                    typeof initOptions.fedCM === "object"
-                      ? initOptions.fedCM
-                      : {};
-
-                  if (fedCMConfig.autoPrompt) {
-                    importDefault("sdk.Runtime").setFedCMMode("passive");
-                  }
-
-                  if (
-                    fedCMConfig.context === "signin" ||
-                    fedCMConfig.context === "signup" ||
-                    fedCMConfig.context === "use"
-                  ) {
-                    importDefault("sdk.Runtime").setFedCMContext(
-                      fedCMConfig.context,
-                    );
-                  } else if (fedCMConfig.context != null) {
-                    importNamespace("Log").warn(
-                      'Invalid fedCM.context: "%s". Must be "signin", "signup", or "use".',
-                      fedCMConfig.context,
-                    );
-                  }
-                } else if (
-                  initOptions.fedCM === false ||
-                  initOptions.fedCM === "false" ||
-                  initOptions.fedCM === 0 ||
-                  initOptions.fedCM === "0" ||
-                  initOptions.fedCM === ""
-                ) {
-                  importDefault("sdk.Runtime").setUseFedCM(false);
-                  importDefault("sdk.Runtime").setFedCMExplicitlySet(true);
-                } else if (initOptions.fedCM != null) {
-                  importNamespace("Log").warn(
-                    "Invalid fedCM value. Must be true, false, or an options object.",
-                  );
-                }
+                applyFedCMOption(initOptions);
 
                 importNamespace("sdk.AppConfig").applyCachedAppConfig();
 
@@ -27827,7 +27832,7 @@ try {
           "debug.js") +
         '","stack":"' +
         (__fb_err.stackTrace || __fb_err.stack) +
-        '","revision":"1058460987","namespace":"FB","message":"' +
+        '","revision":"1058503195","namespace":"FB","message":"' +
         __fb_err.message +
         '"}}',
     );
