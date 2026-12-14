@@ -1,4 +1,4 @@
-/*1797166601,,JIT Construction: v1058836039,en_US*/
+/*1797278199,,JIT Construction: v1058952491,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -3773,7 +3773,7 @@ try {
           });
           __d("JSSDKRuntimeConfig", [], {
             locale: "en_US",
-            revision: "1058836039",
+            revision: "1058952491",
             rtl: false,
             sdkab: null,
             sdkns: "",
@@ -21026,7 +21026,7 @@ try {
                     node.style.width = data.width + "px";
                   }
 
-                  importDefault("sdk.XD").inform(
+                  importNamespace("sdk.XD").inform(
                     "resize.ack",
                     data || {},
                     "parent.frames[" + node.name + "]",
@@ -21158,7 +21158,7 @@ try {
                 },
 
                 _xdChannelHandler: function _xdChannelHandler(frame, relation) {
-                  return importDefault("sdk.XD").handler(
+                  return importNamespace("sdk.XD").handler(
                     function XD_handler_$0(data) {
                       var node = UIServer.getLoadedNode(frame);
                       if (!node) {
@@ -21194,7 +21194,7 @@ try {
                   }
 
                   return (
-                    importDefault("sdk.XD").handler(function XD_handler_$0(
+                    importNamespace("sdk.XD").handler(function XD_handler_$0(
                       data,
                     ) {
                       UIServer._xdRecv(data, cb);
@@ -27832,7 +27832,7 @@ try {
           "debug.js") +
         '","stack":"' +
         (__fb_err.stackTrace || __fb_err.stack) +
-        '","revision":"1058836039","namespace":"FB","message":"' +
+        '","revision":"1058952491","namespace":"FB","message":"' +
         __fb_err.message +
         '"}}',
     );
