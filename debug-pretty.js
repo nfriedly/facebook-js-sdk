@@ -1,4 +1,4 @@
-/*1798037813,,JIT Construction: v1060541790,en_US*/
+/*1798041400,,JIT Construction: v1060548577,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -3773,7 +3773,7 @@ try {
           });
           __d("JSSDKRuntimeConfig", [], {
             locale: "en_US",
-            revision: "1060541790",
+            revision: "1060548577",
             rtl: false,
             sdkab: null,
             sdkns: "",
@@ -23269,22 +23269,20 @@ try {
                       params,
                     );
 
-                    ES("Object", "assign", false, params, {
-                      app_id: importDefault("sdk.Runtime").getClientID(),
-                      locale: importDefault("sdk.Runtime").getLocale(),
-                      sdk: "joey",
-                      kid_directed_site:
-                        importDefault("sdk.Runtime").getKidDirectedSite(),
-                      channel: importNamespace("sdk.XD").handler(
-                        function XD_handler_$0(msg) {
-                          if (msg != null) {
-                            _this.inform("xd." + msg.type, msg);
-                          }
-                        },
-                        "parent.parent",
-                        true,
-                      ),
-                    });
+                    params.app_id = importDefault("sdk.Runtime").getClientID();
+                    params.locale = importDefault("sdk.Runtime").getLocale();
+                    params.sdk = "joey";
+                    params.kid_directed_site =
+                      importDefault("sdk.Runtime").getKidDirectedSite();
+                    params.channel = importNamespace("sdk.XD").handler(
+                      function XD_handler_$0(msg) {
+                        if (msg != null) {
+                          _this.inform("xd." + msg.type, msg);
+                        }
+                      },
+                      "parent.parent",
+                      true,
+                    );
 
                     if (this.shouldIgnoreWidth()) {
                       params.width = void 0;
@@ -27862,7 +27860,7 @@ try {
           "debug.js") +
         '","stack":"' +
         (__fb_err.stackTrace || __fb_err.stack) +
-        '","revision":"1060541790","namespace":"FB","message":"' +
+        '","revision":"1060548577","namespace":"FB","message":"' +
         __fb_err.message +
         '"}}',
     );
