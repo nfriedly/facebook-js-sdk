@@ -1,4 +1,4 @@
-/*1798048600,,JIT Construction: v1060562084,en_US*/
+/*1798052201,,JIT Construction: v1060572642,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -3773,7 +3773,7 @@ try {
           });
           __d("JSSDKRuntimeConfig", [], {
             locale: "en_US",
-            revision: "1060562084",
+            revision: "1060572642",
             rtl: false,
             sdkab: null,
             sdkns: "",
@@ -21867,14 +21867,14 @@ try {
                 var params = typeof paramsArg !== "object" ? {} : paramsArg;
                 var minShrink = 0;
                 var minGrow = 0;
-                if (!params.height) {
+                if (params.height == null || params.height === 0) {
                   params.height = getHeight();
 
                   minShrink = 16;
                   minGrow = 4;
                 }
 
-                if (!params.frame) {
+                if (params.frame == null || params.frame === "") {
                   params.frame = window.name || "iframe_canvas";
                 }
 
@@ -27865,7 +27865,7 @@ try {
           "debug.js") +
         '","stack":"' +
         (__fb_err.stackTrace || __fb_err.stack) +
-        '","revision":"1060562084","namespace":"FB","message":"' +
+        '","revision":"1060572642","namespace":"FB","message":"' +
         __fb_err.message +
         '"}}',
     );
