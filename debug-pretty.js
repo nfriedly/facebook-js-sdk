@@ -1,4 +1,4 @@
-/*1798023399,,JIT Construction: v1060522596,en_US*/
+/*1798037813,,JIT Construction: v1060541790,en_US*/
 
 /**
  * Copyright (c) 2017-present, Facebook, Inc. All rights reserved.
@@ -2652,7 +2652,7 @@ try {
                   }
 
                   return propValue.apply(lhs, args);
-                } else if (propValue) {
+                } else if (Boolean(propValue)) {
                   return propValue;
                 }
 
@@ -3773,7 +3773,7 @@ try {
           });
           __d("JSSDKRuntimeConfig", [], {
             locale: "en_US",
-            revision: "1060522596",
+            revision: "1060541790",
             rtl: false,
             sdkab: null,
             sdkns: "",
@@ -10153,9 +10153,13 @@ try {
                     typeof value.rate === "number"
                   ) {
                     if (value.rate && Math.random() * 100 <= value.rate) {
-                      return value.value || true;
+                      return value.value != null && Boolean(value.value)
+                        ? value.value
+                        : true;
                     } else {
-                      return value.value ? null : false;
+                      return value.value != null && Boolean(value.value)
+                        ? null
+                        : false;
                     }
                   } else {
                     return value;
@@ -22702,7 +22706,7 @@ try {
                     if (
                       shouldOpenMediaDialog === false ||
                       !apiResponse ||
-                      apiResponse.error
+                      Boolean(apiResponse.error)
                     ) {
                       if (cb !== null) {
                         cb(apiResponse);
@@ -27858,7 +27862,7 @@ try {
           "debug.js") +
         '","stack":"' +
         (__fb_err.stackTrace || __fb_err.stack) +
-        '","revision":"1060522596","namespace":"FB","message":"' +
+        '","revision":"1060541790","namespace":"FB","message":"' +
         __fb_err.message +
         '"}}',
     );
